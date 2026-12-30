@@ -16,6 +16,13 @@ def main() -> None:
     report = plan(values)["scaffold"]
     assert report["execution_enabled"] is report["isolation_verified"] is False
     assert report["scope"] == "preview"
+    source = json.loads((ROOT / "examples/tenants.tfvars.json").read_text())
+    models = plan(source)["isolation_models"]
+    for name in ["account_per_tenant", "namespace_per_tenant"]:
+        assert models[name]["tenant_count"] == 2
+        assert set(models[name]["domains"]) == {"alpha", "beta"}
+        assert models[name]["execution_enabled"] is models[name]["isolation_verified"] is False
+    plan({"tenant_keys": ["alpha", "alpha"]}, expected=1)
     print("Native declaration examples passed; execution disabled, isolation unverified.")
 
 

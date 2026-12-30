@@ -1,8 +1,8 @@
 # Multi-tenant isolation
 
-Provider-free Terraform declarations for comparing tenant isolation models. This
-scaffold validates a synthetic nonproduction scope and exposes disabled execution
-and unverified-isolation flags. It contains no provider, backend, resource executor,
+Provider-free Terraform declarations for comparing tenant isolation models. Both models
+validate synthetic nonproduction scopes and expose disabled execution and
+unverified-isolation flags. It contains no provider, backend, resource executor,
 account creation, Kubernetes connection, credential discovery or deployment.
 
 Use Terraform 1.5 or newer (below 2.0), from the repository root:
@@ -10,7 +10,7 @@ Use Terraform 1.5 or newer (below 2.0), from the repository root:
 ```sh
 terraform init -backend=false -input=false
 terraform validate -no-color
-terraform plan -input=false -refresh=false -var-file=examples/scaffold.tfvars.json
+terraform plan -input=false -refresh=false -var-file=examples/tenants.tfvars.json
 ```
 
 Names are caller declarations, not authenticated environments. Only sandbox,
@@ -36,3 +36,30 @@ CI tests Python 3.10/3.13 with Terraform 1.5.7, plus a standalone stdlib/Terrafo
 example job. ci-complete requires both results to succeed. Tests copy declarations
 into disposable directories and isolate inherited TF_* overrides; no infrastructure
 is applied and no cloud provider package is downloaded.
+
+## Isolation models
+
+The root composes both models for comparison, not allocation or an admission
+recommendation. [Account-per-tenant](models/account-per-tenant/README.md) declares
+one account alias per tenant; [namespace-per-tenant](models/namespace-per-tenant/README.md)
+declares one namespace alias per tenant in a shared cluster alias. Names include
+scope and environment; references are scope/environment/key. The same tenant key
+in a different scope/environment has a different declared domain.
+
+`tenant_keys` is a list of at most 25 distinct canonical aliases, each 1..20
+characters, starting with a lowercase letter and allowing single interior hyphens.
+Empty input is valid and declares zero domains. Explicit null selects the non-null
+default. Terraform's ordinary string conversions apply; these aliases are not
+validated customer identities. Input order does not affect the normalized maps.
+
+Account aliases are not real account IDs, organization membership or IAM boundaries.
+Namespace aliases are not Kubernetes namespaces, network policies or security
+boundaries. Both models keep isolation_verified and execution_enabled false at
+model and tenant levels. No credential, actual account number, cluster endpoint or
+provider connection input is defined. There is no infrastructure
+resource, backend or external module. Network segmentation, egress policy, quotas,
+identity enforcement, attribution and live isolation evidence are not implemented.
+
+A correct local plan proves only that declarations satisfy this model. It does
+not establish isolation, regulatory suitability, protection from noisy neighbours,
+real allocation, deployment or security enforcement.
