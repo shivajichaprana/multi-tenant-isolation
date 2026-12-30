@@ -1,0 +1,1 @@
+"""Provider-free declaration contracts."""
