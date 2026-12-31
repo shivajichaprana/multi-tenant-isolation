@@ -23,6 +23,14 @@ def main() -> None:
         assert set(models[name]["domains"]) == {"alpha", "beta"}
         assert models[name]["execution_enabled"] is models[name]["isolation_verified"] is False
     plan({"tenant_keys": ["alpha", "alpha"]}, expected=1)
+    segmentation = json.loads((ROOT / "examples/segmentation.tfvars.json").read_text())
+    result = plan(segmentation)
+    assert result["network_plan"]["ingress_matrix"]["alpha"]["beta"] is False
+    assert result["network_plan"]["ingress_matrix"]["alpha"]["alpha"] is True
+    assert len(result["egress_plan"]["tenants"]["alpha"]["allowed_rules"]) == 2
+    assert result["egress_plan"]["tenants"]["beta"]["allowed_rules"] == []
+    assert result["egress_plan"]["enforcement_configured"] is False
+    plan({"tenant_keys": ["alpha"], "egress_rules": {"unknown": []}}, expected=1)
     print("Native declaration examples passed; execution disabled, isolation unverified.")
 
 

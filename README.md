@@ -57,9 +57,17 @@ Namespace aliases are not Kubernetes namespaces, network policies or security
 boundaries. Both models keep isolation_verified and execution_enabled false at
 model and tenant levels. No credential, actual account number, cluster endpoint or
 provider connection input is defined. There is no infrastructure
-resource, backend or external module. Network segmentation, egress policy, quotas,
-identity enforcement, attribution and live isolation evidence are not implemented.
+resource, backend or external module. Real network enforcement, limits/quotas, identity enforcement, attribution and
+live isolation evidence are not implemented.
 
 A correct local plan proves only that declarations satisfy this model. It does
 not establish isolation, regulatory suitability, protection from noisy neighbours,
 real allocation, deployment or security enforcement.
+
+## Network and egress declarations
+
+[Network intent](docs/network-intent.md) adds a self-only ingress matrix and bounded
+per-tenant synthetic outbound allowlists. Both outputs bind the existing scoped
+tenant references. Defaults declare denial, including DNS, without implementing
+enforcement. The segmentation example and exact supported tuples are documented
+there; no address lookup, provider connection or packet/reachability test occurs.
