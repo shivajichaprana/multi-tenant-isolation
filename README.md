@@ -57,7 +57,7 @@ Namespace aliases are not Kubernetes namespaces, network policies or security
 boundaries. Both models keep isolation_verified and execution_enabled false at
 model and tenant levels. No credential, actual account number, cluster endpoint or
 provider connection input is defined. There is no infrastructure
-resource, backend or external module. Real network enforcement, limits/quotas, identity enforcement, attribution and
+resource, backend or external module. Real network/resource enforcement, identity enforcement, attribution and
 live isolation evidence are not implemented.
 
 A correct local plan proves only that declarations satisfy this model. It does
@@ -71,3 +71,12 @@ per-tenant synthetic outbound allowlists. Both outputs bind the existing scoped
 tenant references. Defaults declare denial, including DNS, without implementing
 enforcement. The segmentation example and exact supported tuples are documented
 there; no address lookup, provider connection or packet/reachability test occurs.
+
+## Resource and request-rate controls
+
+[Declared resource controls](docs/resource-controls.md) add full per-tenant limit,
+quota and throttling objects, with bounded defaults and plan-time consistency
+checks. The namespace model checks aggregate projected limits against a declared
+shared pool. These are neither deployed constraints nor capacity reservations,
+measured performance or noisy-neighbour guarantees. The exact ranges, defaults,
+conversion semantics and example are documented in that reference.

@@ -31,6 +31,26 @@ def main() -> None:
     assert result["egress_plan"]["tenants"]["beta"]["allowed_rules"] == []
     assert result["egress_plan"]["enforcement_configured"] is False
     plan({"tenant_keys": ["alpha"], "egress_rules": {"unknown": []}}, expected=1)
+    controls = json.loads((ROOT / "examples/limits.tfvars.json").read_text())
+    result = plan(controls)
+    assert result["quotas_plan"]["namespace_model_projected_total"] == {
+        "cpu_millicores": 2500,
+        "memory_mib": 2560,
+        "pods": 3,
+    }
+    assert result["throttling_plan"]["tenants"]["alpha"]["rate"]["requests_per_second"] == 25
+    assert result["throttling_plan"]["tenants"]["beta"]["rate"]["requests_per_second"] == 10
+    for name in ["limits_plan", "quotas_plan", "throttling_plan"]:
+        assert (
+            result[name]["enforcement_configured"] is result[name]["performance_verified"] is False
+        )
+    plan(
+        {
+            "tenant_keys": ["alpha"],
+            "shared_capacity": {"cpu_millicores": 499, "memory_mib": 512, "pods": 1},
+        },
+        expected=1,
+    )
     print("Native declaration examples passed; execution disabled, isolation unverified.")
 
 
