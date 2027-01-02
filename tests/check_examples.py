@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from attribution.allocate import allocate  # noqa: E402
 from tests.tf_plan import plan  # noqa: E402
 
 
@@ -51,6 +52,11 @@ def main() -> None:
         },
         expected=1,
     )
+    attribution = json.loads((ROOT / "examples/attribution.tfvars.json").read_text())
+    raw = plan(attribution)["attribution_plan"]
+    assert raw == json.loads((ROOT / "examples/attribution-input.json").read_text())
+    shares = allocate(raw, scope="preview", environment="sandbox", tenant_keys=["alpha", "beta"])
+    assert shares["total_units"] == 101 and shares["billing_observed"] is False
     print("Native declaration examples passed; execution disabled, isolation unverified.")
 
 

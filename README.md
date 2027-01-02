@@ -27,7 +27,7 @@ Use Python 3.10 or newer in a local environment with requirements-dev.txt instal
 python -m pytest -q --strict-config --strict-markers
 python -m ruff check .
 python -m ruff format --check .
-python -m mypy --strict tests
+python -m mypy --strict attribution tests
 terraform fmt -check -recursive
 python tests/check_examples.py
 ```
@@ -57,7 +57,7 @@ Namespace aliases are not Kubernetes namespaces, network policies or security
 boundaries. Both models keep isolation_verified and execution_enabled false at
 model and tenant levels. No credential, actual account number, cluster endpoint or
 provider connection input is defined. There is no infrastructure
-resource, backend or external module. Real network/resource enforcement, identity enforcement, attribution and
+resource, backend or external module. Real network/resource enforcement, identity enforcement and
 live isolation evidence are not implemented.
 
 A correct local plan proves only that declarations satisfy this model. It does
@@ -80,3 +80,11 @@ checks. The namespace model checks aggregate projected limits against a declared
 shared pool. These are neither deployed constraints nor capacity reservations,
 measured performance or noisy-neighbour guarantees. The exact ranges, defaults,
 conversion semantics and example are documented in that reference.
+
+## Local attribution
+
+[Cost and usage attribution](docs/attribution.md) allocates fictional indivisible
+units over one declared usage dimension with exact integer arithmetic and stable
+rounding. Scope, environment and the complete tenant catalog must match independent
+caller expectations. No billing data is fetched or verified, and no real charge,
+provider action or deployment occurs.

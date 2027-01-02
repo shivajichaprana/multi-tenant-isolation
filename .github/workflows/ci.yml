@@ -46,7 +46,7 @@ jobs:
         run: |
           python -m ruff check .
           python -m ruff format --check .
-          python -m mypy --strict tests
+          python -m mypy --strict attribution tests
 
   examples:
     name: Offline native examples

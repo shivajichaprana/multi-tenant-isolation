@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "scope": "preview",
+  "environment": "sandbox",
+  "basis": "cpu_millicores",
+  "total_units": 101,
+  "tenant_weights": {
+    "alpha": 500,
+    "beta": 500
+  },
+  "execution_enabled": false,
+  "evidence_verified": false
+}
